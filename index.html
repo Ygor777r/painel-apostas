@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel de apostas esportivas — 99play</title>
+<style>
+.viz-root{color-scheme:light;
+ --bg:#f3f5f9;--surface-1:#ffffff;--surface-2:#f7f8fb;--border:#e5e8ef;
+ --text-primary:#0f172a;--text-secondary:#5b6475;--text-muted:#8a93a5;
+ --grid:#eef0f5;--axis:#c7ccd8;
+ --pos:#257de0;--neg:#ec4647;--accent:#257de0;
+ --pos-soft:rgba(37,125,224,.10);--neg-soft:rgba(236,70,71,.10);
+ --hero-a:#0b1220;--hero-b:#13233f;--hero-text:#f8fafc;--hero-sub:#9fb0cc;
+ --shadow:0 1px 2px rgba(15,23,42,.04),0 6px 20px rgba(15,23,42,.06)}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;
+ --bg:#0b0e14;--surface-1:#131821;--surface-2:#181e29;--border:#232a37;
+ --text-primary:#eef2f8;--text-secondary:#a3adbf;--text-muted:#717b8e;
+ --grid:#1e2532;--axis:#3a4354;
+ --pos:#338ced;--neg:#eb6263;--accent:#338ced;
+ --pos-soft:rgba(51,140,237,.14);--neg-soft:rgba(235,98,99,.14);
+ --hero-a:#0d1526;--hero-b:#16284a;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25)}}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Inter","Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.viz-root{background:var(--bg);color:var(--text-primary);min-height:100vh}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+/* top bar */
+.topbar{background:var(--hero-a);color:var(--hero-text)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.01em}
+.logo{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#338ced,#6a4ce2);display:grid;place-items:center}
+.logo svg{width:16px;height:16px}
+.meta{font-size:12px;color:var(--hero-sub);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px 10px;background:rgba(255,255,255,.04)}
+/* hero */
+.hero{background:linear-gradient(160deg,var(--hero-a) 0%,var(--hero-b) 100%);color:var(--hero-text);padding:28px 0 84px}
+.hero-grid{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--hero-sub);font-weight:600}
+.hero-value{font-size:48px;font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:8px 0 6px;font-variant-numeric:tabular-nums}
+.hero-sub{font-size:14px;color:var(--hero-sub)}
+.badge{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:650;margin-left:8px;vertical-align:middle}
+.badge.neg{background:rgba(235,98,99,.18);color:#ff9c9c}
+.badge.pos{background:rgba(51,140,237,.2);color:#8cc4ff}
+.seg{display:inline-flex;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:3px;gap:2px}
+.seg button{all:unset;cursor:pointer;font-size:13px;font-weight:550;color:var(--hero-sub);padding:7px 14px;border-radius:7px;transition:background .15s,color .15s}
+.seg button:hover{color:#fff}
+.seg button[aria-pressed="true"]{background:#fff;color:#0b1220}
+.seg button:focus-visible{outline:2px solid #8cc4ff;outline-offset:1px}
+.seg-label{font-size:12px;color:var(--hero-sub);margin-bottom:6px}
+/* content */
+.content{margin-top:-60px;padding-bottom:48px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--surface-1);border:1px solid var(--border);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.kpi .head{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-secondary);font-weight:550}
+.ico{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--text-secondary)}
+.ico svg{width:14px;height:14px}
+.kpi .v{font-size:26px;font-weight:700;letter-spacing:-.02em;margin-top:10px;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:12px;color:var(--text-muted);margin-top:4px}
+.meter{height:6px;border-radius:999px;background:var(--grid);margin-top:10px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent);border-radius:999px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow);margin-bottom:18px}
+.card-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.card h2{font-size:15px;font-weight:650;margin:0;letter-spacing:-.01em}
+.card .desc{font-size:12px;color:var(--text-muted);margin:4px 0 0;line-height:1.5}
+.section-title{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);font-weight:650;margin:28px 0 10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid2 .card{margin-bottom:0}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--text-secondary);flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:3px;display:inline-block}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-size:11px;fill:var(--text-muted);font-variant-numeric:tabular-nums}
+svg text.lbl{fill:var(--text-primary);font-weight:550}
+svg text.val{fill:var(--text-primary);font-weight:650}
+.tip{position:fixed;pointer-events:none;background:var(--surface-1);color:var(--text-primary);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.6;box-shadow:0 10px 30px rgba(0,0,0,.18);opacity:0;transition:opacity .08s;z-index:10;max-width:300px}
+.tip b{font-weight:650}
+.tip .muted{color:var(--text-muted)}
+/* insights */
+.insights{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.insights li{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;font-size:13.5px;line-height:1.55}
+.insights .tag{display:inline-block;font-size:11px;font-weight:650;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-bottom:4px}
+/* table */
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search{border:1px solid var(--border);background:var(--surface-2);color:var(--text-primary);border-radius:9px;padding:8px 12px;font:inherit;font-size:13px;min-width:240px}
+.search:focus{outline:2px solid var(--accent);outline-offset:0}
+.count{font-size:12px;color:var(--text-muted)}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--text-muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em;position:sticky;top:0;background:var(--surface-1);z-index:1}
+tbody tr:hover td{background:var(--surface-2)}
+td.n,th.n{text-align:right}
+td.mk{color:var(--text-secondary);max-width:320px}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:650}
+.pill.g{background:var(--pos-soft);color:var(--pos)}
+.pill.p{background:var(--neg-soft);color:var(--neg)}
+.pill.a,.pill.c{background:var(--surface-2);color:var(--text-secondary);border:1px solid var(--border)}
+.pos{color:var(--pos)}.neg{color:var(--neg)}
+.scroll{max-height:520px;overflow:auto;border:1px solid var(--border);border-radius:10px}
+.foot{font-size:12px;color:var(--text-muted);line-height:1.6;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="viz-root">
+<header class="topbar"><div class="wrap">
+ <div class="brand"><div class="logo"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12l4-4 3 3 5-6"/></svg></div>Painel de apostas esportivas</div>
+ <div class="meta"><span class="chip">99play</span><span class="chip" id="period"></span><span id="upd"></span></div>
+</div></header>
+
+<section class="hero"><div class="wrap hero-grid">
+ <div>
+  <div class="eyebrow">Resultado no período</div>
+  <div class="hero-value" id="heroVal"></div>
+  <div class="hero-sub" id="heroSub"></div>
+ </div>
+ <div>
+  <div class="seg-label">Filtrar por esporte</div>
+  <div class="seg" role="group" aria-label="Filtrar por esporte" id="seg">
+   <button aria-pressed="true" data-f="all">Todos</button>
+   <button aria-pressed="false" data-f="Futebol">Futebol</button>
+   <button aria-pressed="false" data-f="Basquete (NBA)">Basquete</button>
+   <button aria-pressed="false" data-f="Misto">Misto</button>
+  </div>
+ </div>
+</div></section>
+
+<main class="wrap content">
+ <div class="kpis" id="kpis"></div>
+
+ <div class="card">
+  <div class="card-h"><div><h2>Evolução do saldo</h2><p class="desc">Lucro acumulado aposta a aposta, em ordem cronológica. Passe o mouse para ver cada aposta.</p></div>
+  <div class="legend"><span><i class="dot" style="background:var(--accent)"></i>Saldo acumulado</span><span><i class="dot" style="background:var(--accent);border-radius:50%;box-shadow:0 0 0 2px var(--surface-1),0 0 0 3px var(--accent)"></i>Aposta ganha</span></div></div>
+  <div id="cum"></div>
+ </div>
+
+ <div class="section-title">Destaques</div>
+ <ul class="insights" id="ins"></ul>
+
+ <div class="section-title">Onde você ganha e perde</div>
+ <div class="grid2">
+  <div class="card"><div class="card-h"><div><h2>Por esporte</h2><p class="desc">Misto = múltipla com futebol e NBA juntos.</p></div></div><div id="sport"></div></div>
+  <div class="card"><div class="card-h"><div><h2>Simples × múltipla</h2><p class="desc">"Simples" inclui o "Criar aposta" de um único jogo.</p></div></div><div id="type"></div></div>
+ </div>
+ <div style="height:18px"></div>
+ <div class="card">
+  <div class="card-h"><div><h2>Por mercado</h2><p class="desc">Cada aposta conta em todos os mercados presentes no bilhete, por isso a soma das barras passa do total. Entre parênteses, o nº de apostas.</p></div>
+  <div class="legend"><span><i class="dot" style="background:var(--pos)"></i>Lucro</span><span><i class="dot" style="background:var(--neg)"></i>Prejuízo</span></div></div>
+  <div id="market"></div>
+ </div>
+
+ <div class="section-title">Perfil das apostas</div>
+ <div class="grid2">
+  <div class="card"><div class="card-h"><div><h2>Por faixa de odd total</h2><p class="desc">Odd total do bilhete.</p></div></div><div id="odds"></div></div>
+  <div class="card"><div class="card-h"><div><h2>Por nº de seleções</h2><p class="desc">Quantos palpites havia no bilhete.</p></div></div><div id="legs"></div></div>
+ </div>
+ <div style="height:18px"></div>
+ <div class="card"><div class="card-h"><div><h2>Por mês</h2></div></div><div id="month"></div></div>
+
+ <div class="section-title">Histórico completo</div>
+ <div class="card">
+  <div class="card-h"><div class="tools"><input class="search" id="q" type="search" placeholder="Buscar por mercado, data, status…" aria-label="Buscar apostas"><span class="count" id="cnt"></span></div></div>
+  <div class="scroll"><table id="tbl"></table></div>
+ </div>
+ <p class="foot"><span id="footInfo"></span> Rodadas de cassino não entram. Lucro = valor pago − valor apostado. Esporte e mercado foram identificados pelos nomes dos times e mercados. Este painel descreve o histórico e não é previsão nem recomendação de aposta.</p>
+</main>
+<div class="tip" id="tip"></div>
+</div>
+<script>
+// [data/hora, status(g=ganha,p=perdida,a=anulada,c=cashout), apostado, odd, pago, tipo(M/S), esporte(F/B/M), mercados, nº seleções]
+const RAW=[["10/12/2026 23:55","p",10,42.4,0,"M","B","Props de jogador (NBA)",4],["10/12/2026 23:53","p",50,11.43,0,"M","B","Props de jogador (NBA)",4],["10/12/2026 19:42","p",31.63,12.22,0,"M","B","Props de jogador (NBA)",6],["10/12/2026 19:36","p",100,14.97,0,"M","B","Props de jogador (NBA)",5],["10/12/2026 14:44","g",24,7.18,178.12,"M","F","Chutes a gol do time",3],["10/12/2026 14:42","g",100,8.9,953.51,"M","F","Total de chutes do time",4],["10/12/2026 01:49","p",1,2246.12,0,"M","F","Total de gols (mais/menos)",15],["09/12/2026 15:37","p",100,2.94,0,"M","F","Total de chutes do time",3],["09/12/2026 03:07","p",25.12,5.43,0,"M","F","Total de gols (mais/menos)|Handicap|Escanteios|Chutes a gol do time",5],["08/12/2026 22:57","p",53.51,4.75,0,"S","B","Props de jogador (NBA)",1],["08/12/2026 13:56","g",7.19,7.88,26.96,"M","B","Props de jogador (NBA)",2],["08/12/2026 13:51","p",50,2.34,0,"M","B","Props de jogador (NBA)",2],["08/12/2026 13:50","p",50,4.8,0,"M","B","Props de jogador (NBA)",2],["08/12/2026 13:18","g",50,2.98,150.79,"M","F","Escanteios|Total de chutes do time",3],["07/12/2026 20:54","g",50,3.04,154.11,"M","B","Props de jogador (NBA)",2],["07/12/2026 20:53","g",50,7.62,394.2,"M","B","Props de jogador (NBA)",3],["06/12/2026 22:46","p",50,8,0,"S","B","Props de jogador (NBA)",1],["06/12/2026 22:41","c",50,8,50,"S","B","Props de jogador (NBA)",1],["06/12/2026 17:55","p",91.32,9.31,0,"M","B","Props de jogador (NBA)",5],["04/12/2026 19:04","p",50,10.4,0,"M","B","Props de jogador (NBA)",2],["04/12/2026 18:55","p",50,28.8,0,"M","B","Props de jogador (NBA)",2],["04/12/2026 17:57","p",98,3.22,0,"M","F","Handicap",2],["04/12/2026 14:36","p",83,3.13,0,"M","F","Faltas",2],["04/12/2026 01:56","p",10.84,3.6,0,"S","B","Vencedor da partida",1],["03/12/2026 23:21","p",50,6.25,0,"S","B","Props de jogador (NBA)",1],["03/12/2026 18:43","p",10,53.13,0,"M","B","Props de jogador (NBA)",2],["03/12/2026 18:39","p",92.72,11.63,0,"M","B","Props de jogador (NBA)",2],["03/12/2026 00:02","g",80,4.4,352,"S","B","Props de jogador (NBA)",1],["02/12/2026 21:34","p",10,123.79,0,"M","F","Total de gols (mais/menos)",9],["02/12/2026 20:18","p",10,12.68,0,"M","F","Total de chutes do time",4],["02/12/2026 20:16","p",70,5.84,0,"M","F","Total de chutes do time",4],["02/12/2026 19:20","p",10,5.5,0,"S","F","Handicap",1],["02/12/2026 19:20","p",10,3.5,0,"S","F","Total de gols (mais/menos)",1],["02/12/2026 18:59","p",10,21,0,"S","F","Placar exato",1],["02/12/2026 18:59","p",10,8,0,"S","F","Placar exato",1],["02/12/2026 18:59","p",10,3.05,0,"S","F","Placar exato",1],["02/12/2026 18:16","p",10,21.47,0,"M","B","Props de jogador (NBA)",4],["02/12/2026 18:12","p",20,3.38,0,"M","B","Props de jogador (NBA)",2],["02/12/2026 15:59","p",25.97,3.6,0,"S","F","Chutes a gol do time",1],["02/12/2026 15:22","g",16.14,2.17,34.97,"S","F","Escanteios",1],["01/12/2026 18:29","p",50,3.08,0,"M","B","Total de pontos do jogo (NBA)",3],["01/12/2026 16:51","g",10,9.79,104.95,"M","B","Props de jogador (NBA)",4],["01/12/2026 16:47","g",20,3.07,62.19,"M","B","Props de jogador (NBA)",2],["30/11/2026 23:52","p",10,11,0,"S","B","Props de jogador (NBA)",1],["27/11/2026 23:08","p",10,10,0,"S","B","Props de jogador (NBA)",1],["27/11/2026 22:55","p",12.25,49.22,0,"M","B","Props de jogador (NBA)",4],["27/11/2026 11:47","p",1,201,0,"S","B","Props de jogador (NBA)|Total de pontos do jogo (NBA)|Vencedor da partida",5],["26/11/2026 17:45","p",25,2.04,0,"M","F","Resultado final (1x2)",2],["26/11/2026 17:43","p",25,6.05,0,"M","F","Resultado final (1x2)",3],["26/11/2026 16:49","p",5,18.91,0,"M","F","Total de chutes do time",4],["26/11/2026 16:48","p",50,5.58,0,"M","F","Total de chutes do time|Chutes a gol do time",4],["25/11/2026 23:53","p",10,27.5,0,"M","B","Props de jogador (NBA)",2],["25/11/2026 23:50","p",50,9.73,0,"M","B","Props de jogador (NBA)",2],["25/11/2026 19:19","p",10,49.5,0,"M","B","Props de jogador (NBA)",6],["25/11/2026 19:14","p",59,6.17,0,"M","B","Props de jogador (NBA)",2],["25/11/2026 18:25","p",20,3.5,0,"M","F","Handicap|Total de gols (mais/menos)|Escanteios",3],["25/11/2026 17:35","p",15.5,2.31,0,"M","F","Total de gols (mais/menos)|Handicap",3],["25/11/2026 17:32","p",4.5,6.41,0,"M","F","Resultado final (1x2)|Total de gols 1º tempo",2],["25/11/2026 17:31","p",9,3.79,0,"M","F","Total de gols 1º tempo",2],["25/11/2026 02:31","p",50,2.06,0,"M","F","Handicap|Empate anula aposta",3],["25/11/2026 02:29","p",47.7,4.62,0,"M","F","Handicap|Total de gols (mais/menos)|Ambas marcam / time marca|Chance dupla",7],["24/11/2026 21:04","p",10.69,40,0,"M","B","Props de jogador (NBA)",2],["24/11/2026 21:02","p",65,5.67,0,"M","B","Props de jogador (NBA)",2],["21/11/2026 16:38","p",50,2.9,0,"S","F","Total de chutes do time",1],["20/11/2026 20:15","p",10,42.5,0,"M","B","Props de jogador (NBA)",2],["20/11/2026 20:14","p",50,9.46,0,"M","B","Props de jogador (NBA)",2],["19/11/2026 17:27","p",12.1,31.68,0,"M","B","Props de jogador (NBA)",3],["19/11/2026 17:24","p",10,45,0,"M","B","Props de jogador (NBA)",2],["19/11/2026 17:23","p",50,6.19,0,"M","B","Props de jogador (NBA)",2],["18/11/2026 19:48","p",10,31.63,0,"M","B","Props de jogador (NBA)",2],["18/11/2026 19:47","p",50,9.92,0,"M","B","Props de jogador (NBA)",2],["18/11/2026 00:49","p",47.71,6.25,0,"S","B","Props de jogador (NBA)",1],["17/11/2026 15:47","p",6.76,102,0,"M","B","Props de jogador (NBA)",2],["17/11/2026 15:46","p",10,40.5,0,"M","B","Props de jogador (NBA)",2],["17/11/2026 15:44","p",50,17.06,0,"M","B","Props de jogador (NBA)",2],["17/11/2026 15:33","p",50,2.33,0,"M","B","Total de pontos do jogo (NBA)",2],["17/11/2026 11:59","p",10,30.55,0,"M","F","Total de gols (mais/menos)",4],["17/11/2026 11:57","g",50,1.8,89.88,"M","F","Total de gols (mais/menos)",4],["17/11/2026 11:56","g",50,5.02,267.33,"M","F","Total de gols (mais/menos)",4],["17/11/2026 00:34","p",11.8,5.25,0,"S","B","Total de pontos do jogo (NBA)",1],["16/11/2026 19:13","a",10,41,10,"S","B","Props de jogador (NBA)",1],["16/11/2026 19:12","p",50,8.5,0,"S","B","Props de jogador (NBA)",1],["16/11/2026 16:14","p",10,16.44,0,"M","F","Handicap|Resultado final (1x2)",3],["16/11/2026 16:13","p",100,4.24,0,"M","F","Total de chutes do time|Escanteios",3],["16/11/2026 13:50","p",7.2,14.46,0,"M","F","Resultado final (1x2)|Handicap",3],["16/11/2026 13:49","p",50,3.12,0,"M","F","Handicap|Chance dupla",3],["16/11/2026 11:39","p",10.38,233.73,0,"M","F","Chance dupla|Handicap|Resultado final (1x2)",8],["16/11/2026 11:33","p",100,13.88,0,"M","F","Chance dupla|Handicap|Resultado final (1x2)",8],["16/11/2026 09:34","p",10,40,0,"M","F","Escanteios",2],["16/11/2026 09:32","p",50,3.17,0,"M","F","Escanteios",2],["15/11/2026 18:09","p",20,5.98,0,"M","F","Handicap",2],["15/11/2026 17:54","p",13.72,17.55,0,"M","F","Handicap|Resultado final (1x2)",2],["15/11/2026 17:47","p",50,2.03,0,"S","F","Handicap",1],["15/11/2026 16:54","p",10,13,0,"S","B","Props de jogador (NBA)|Total de pontos do jogo (NBA)|Vencedor da partida",4],["15/11/2026 16:43","g",50,5.75,287.5,"S","B","Props de jogador (NBA)|Total de pontos do jogo (NBA)|Vencedor da partida",4],["14/11/2026 19:15","p",5,43.33,0,"M","M","Handicap|Props de jogador (NBA)",2],["14/11/2026 19:14","g",50,11.7,595.7,"M","M","Handicap|Props de jogador (NBA)",2],["14/11/2026 13:00","p",48,18.2,0,"M","F","Resultado final (1x2)|Chance dupla|Total de gols (mais/menos)",8],["14/11/2026 12:59","p",50,2.83,0,"M","F","Resultado final (1x2)|Total de chutes do time",3],["14/11/2026 12:22","p",1,13.65,0,"M","F","Resultado final (1x2)|Chance dupla|Total de gols (mais/menos)",7],["14/11/2026 12:10","g",1,4.73,5.03,"M","F","Chutes a gol do time|Resultado final (1x2)|Total de gols (mais/menos)|Escanteios",5],["14/11/2026 08:31","p",40,1.85,0,"S","F","Handicap",1],["14/11/2026 08:29","p",10,4.25,0,"S","F","Resultado final (1x2)",1],["14/11/2026 08:10","g",50,2,100,"S","F","Escanteios",1],["13/11/2026 20:30","p",30,4.62,0,"M","B","Total de pontos do jogo (NBA)|Props de jogador (NBA)",3],["13/11/2026 20:25","p",17,15.89,0,"M","B","Props de jogador (NBA)|Total de pontos do jogo (NBA)",2],["13/11/2026 01:11","p",22.43,3.75,0,"S","B","Vencedor da partida",1],["12/11/2026 20:51","g",31,8.01,257.13,"M","M","Total de pontos do jogo (NBA)|Props de jogador (NBA)|Vencedor da partida",3],["11/11/2026 23:22","a",31,6.5,31,"S","B","Props de jogador (NBA)",1],["11/11/2026 21:47","p",31.43,3.44,0,"M","M","Handicap|Total de pontos do jogo (NBA)",3],["11/11/2026 01:58","p",1.16,13.83,0,"M","B","Vencedor da partida",2],["10/11/2026 22:39","p",50,7.32,0,"M","B","Props de jogador (NBA)",3],["10/11/2026 22:35","p",50,3.47,0,"M","M","Total de pontos do jogo (NBA)|Handicap",3],["10/11/2026 22:13","p",12,11.38,0,"M","B","Props de jogador (NBA)|Total de pontos do jogo (NBA)",2],["09/11/2026 23:48","p",50,2.45,0,"S","B","Props de jogador (NBA)",1],["09/11/2026 23:46","p",50,11,0,"S","B","Props de jogador (NBA)",1],["09/11/2026 18:15","p",19.31,12.95,0,"M","B","Total de pontos do jogo (NBA)|Props de jogador (NBA)",5],["08/11/2026 16:49","p",30,12,0,"S","F","Total de chutes do time",1],["07/11/2026 04:04","p",64.5,10.42,0,"M","F","Total de chutes do time",4],["06/11/2026 21:23","p",37,16.2,0,"M","B","Props de jogador (NBA)",2],["05/11/2026 00:14","p",1,63,0,"M","B","Vencedor da partida",3],["04/11/2026 23:27","p",50,17.57,0,"M","B","Props de jogador (NBA)",3],["04/11/2026 20:10","p",40,3.4,0,"S","B","Props de jogador (NBA)",1],["04/11/2026 20:10","p",10,15,0,"S","B","Props de jogador (NBA)",1],["04/11/2026 18:33","p",36.67,3.8,0,"M","F","Total de gols (mais/menos)",3],["04/11/2026 18:23","g",50,1.73,86.67,"M","F","Total de gols (mais/menos)",2],["04/11/2026 03:28","p",30,27.09,0,"M","F","Total de chutes do time|Chutes a gol do time",5],["04/11/2026 03:26","p",100.26,10.55,0,"M","F","Total de chutes do time|Chutes a gol do time",5],["03/11/2026 18:12","p",25,3.99,0,"M","F","Handicap",2],["03/11/2026 18:12","g",25,4.41,111.95,"M","F","Escanteios",2],["03/11/2026 15:14","p",50,2.71,0,"M","F","Defesas do goleiro",2],["03/11/2026 15:12","p",51.41,9.39,0,"M","F","Escanteios|Total de chutes do time",3],["03/11/2026 15:06","p",21,24,0,"M","F","Defesas do goleiro",2],["01/11/2026 18:17","p",50.21,1.92,0,"S","F","Escanteios",1],["01/11/2026 18:15","p",20,4.39,0,"M","F","Resultado final (1x2)|Escanteios",3],["01/11/2026 16:35","g",37.31,4.43,170.21,"M","F","Escanteios",3],["01/11/2026 16:07","g",5,5.59,28.89,"M","F","Escanteios",3],["01/11/2026 15:57","p",28,4.5,0,"S","F","Total de chutes do time",1],["01/11/2026 11:32","p",92,6.67,0,"S","F","Total de chutes do time",1],["31/10/2026 19:44","p",100,9.82,0,"M","B","Props de jogador (NBA)",3],["31/10/2026 16:28","p",10,75,0,"M","F","Total de chutes do time|Resultado final (1x2)",2],["31/10/2026 16:23","p",70,4.5,0,"S","F","Total de chutes do time",1],["31/10/2026 04:24","p",12.93,15.7,0,"M","F","Total de chutes do time",3],["31/10/2026 04:21","p",55,5.58,0,"M","F","Total de chutes do time",3],["31/10/2026 01:17","p",13.64,4.5,0,"S","B","Vencedor da partida",1],["26/10/2026 22:48","p",50,2.45,0,"S","B","Props de jogador (NBA)",1],["25/10/2026 20:28","p",13,12.2,0,"M","M","Props de jogador (NBA)|Vencedor da partida",2],["25/10/2026 15:03","p",6.45,101,0,"S","B","Props de jogador (NBA)",1],["25/10/2026 13:37","p",43.5,9,0,"S","F","Total de chutes do time",1],["25/10/2026 13:35","p",100,3,0,"S","F","Total de chutes do time",1],["25/10/2026 10:34","p",84,5.05,0,"M","F","Total de chutes do time",3],["24/10/2026 20:44","p",100,8.26,0,"M","B","Props de jogador (NBA)",4],["24/10/2026 13:21","p",52,8.12,0,"M","F","Total de chutes do time",4],["24/10/2026 07:17","p",50,10.6,0,"M","F","Total de chutes do time",5],["23/10/2026 21:12","p",10,46.62,0,"M","B","Props de jogador (NBA)",4],["23/10/2026 21:08","p",40,12.62,0,"M","B","Props de jogador (NBA)",4]];
+const UPDATED="11/12/2026 18:16";
+
+const SPORT={F:'Futebol',B:'Basquete (NBA)',M:'Misto'};
+const STATUS={g:'Ganha',p:'Perdida',a:'Anulada',c:'Cashout'};
+const MONTHS=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const ALL=RAW.map(r=>{const [dm,hm]=r[0].split(' ');const [d,m,y]=dm.split('/').map(Number);const [H,M]=hm.split(':').map(Number);return {t:new Date(y||2026,m-1,d,H,M),label:r[0],st:r[1],stake:r[2],odd:r[3],ret:r[4],type:r[5]==='M'?'Múltipla':'Simples',sport:SPORT[r[6]],mk:r[7].split('|'),n:r[8],pl:+(r[4]-r[2]).toFixed(2)}}).sort((a,b)=>a.t-b.t);
+let bets=ALL, filter='all';
+
+const brl=v=>(v<0?'−':'')+'R$ '+Math.abs(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const brl0=v=>(v<0?'−':v>0?'+':'')+'R$ '+Math.abs(Math.round(v)).toLocaleString('pt-BR');
+const brlS=v=>(v>0?'+':'')+brl(v);
+const pct=v=>(v>0?'+':v<0?'−':'')+Math.abs(v*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+const agg=list=>{const s=list.reduce((a,b)=>a+b.stake,0),r=list.reduce((a,b)=>a+b.ret,0),w=list.filter(b=>b.st==='g').length,dec=list.filter(b=>b.st==='g'||b.st==='p').length;return {n:list.length,stake:s,ret:r,pl:r-s,roi:s?(r-s)/s:0,w,dec,hit:dec?w/dec:0}};
+const tip=document.getElementById('tip');
+const showTip=(e,html)=>{tip.innerHTML=html;tip.style.opacity=1;const x=Math.min(e.clientX+16,innerWidth-310),y=Math.min(e.clientY+16,innerHeight-tip.offsetHeight-8);tip.style.left=x+'px';tip.style.top=y+'px'};
+const hideTip=()=>tip.style.opacity=0;
+const NS='http://www.w3.org/2000/svg';
+const el=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e};
+const css=v=>getComputedStyle(document.querySelector('.viz-root')).getPropertyValue(v).trim();
+const niceTicks=(min,max,count=5)=>{const span=max-min||1;const step0=span/count;const mag=Math.pow(10,Math.floor(Math.log10(step0)));const step=[1,2,2.5,5,10].map(f=>f*mag).find(s=>span/s<=count)||mag*10;const out=[];for(let v=Math.floor(min/step)*step;v<=max+1e-9;v+=step)out.push(+v.toFixed(6));if(out[out.length-1]<max)out.push(out[out.length-1]+step);return out};
+const ICON={wallet:'<path d="M2 5h11v8H2z"/><path d="M10 9h1"/><path d="M2 5l8-3v3"/>',coins:'<circle cx="6" cy="6" r="4"/><path d="M10 6.5a4 4 0 1 1-3.5 6"/>',target:'<circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.5"/>',trophy:'<path d="M5 2h6v4a3 3 0 0 1-6 0z"/><path d="M8 9v3M5 14h6M5 3H2.5a2 2 0 0 0 2.5 3M11 3h2.5a2 2 0 0 1-2.5 3"/>'};
+const ico=k=>`<span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg></span>`;
+
+function renderHero(T){
+ document.getElementById('heroVal').innerHTML=`${brlS(T.pl)}<span class="badge ${T.pl<0?'neg':'pos'}">${T.pl<0?'▼':'▲'} ${pct(T.roi)} ROI</span>`;
+ document.getElementById('heroSub').textContent=`${T.n} apostas · ${brl(T.stake)} apostados · ${brl(T.ret)} recebidos`;
+}
+function renderKpis(T){
+ const best=[...bets].sort((a,b)=>b.pl-a.pl)[0];
+ const avg=T.n?T.stake/T.n:0;
+ document.getElementById('kpis').innerHTML=[
+  [ico('wallet')+'Total apostado',brl(T.stake),`${T.n} apostas · média de ${brl(avg)}`],
+  [ico('coins')+'Total recebido',brl(T.ret),`Prêmios, devoluções e cashout`],
+  [ico('target')+'Taxa de acerto',(T.hit*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%',`${T.w} ganhas de ${T.dec} decididas`,T.hit],
+  [ico('trophy')+'Maior ganho',best&&best.pl>0?brlS(best.pl):'—',best&&best.pl>0?`${best.label} · odd ${best.odd.toLocaleString('pt-BR')}`:'Nenhuma aposta ganha'],
+ ].map(k=>`<div class="kpi"><div class="head">${k[0]}</div><div class="v">${k[1]}</div><div class="s">${k[2]}</div>${k[3]!=null?`<div class="meter"><i style="width:${(k[3]*100).toFixed(1)}%"></i></div>`:''}</div>`).join('');
+}
+
+function renderCum(){
+ const host=document.getElementById('cum');host.innerHTML='';
+ const W=1100,H=320,m={l:70,r:20,t:16,b:30};
+ let c=0;const pts=bets.map((b,i)=>({i,b,c:(c+=b.pl)}));
+ if(pts.length<2){host.textContent='Poucas apostas para o gráfico.';return}
+ const ys=[0,...pts.map(p=>p.c)];const yT=niceTicks(Math.min(...ys),Math.max(...ys),6);
+ const y0=yT[0],y1=yT[yT.length-1];const X=i=>m.l+(W-m.l-m.r)*i/(pts.length-1);const Y=v=>m.t+(H-m.t-m.b)*(1-(v-y0)/(y1-y0));
+ const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Lucro acumulado por aposta'},host);
+ const defs=el('defs',{},svg);const g=el('linearGradient',{id:'ga',x1:0,y1:0,x2:0,y2:1},defs);
+ el('stop',{offset:'0%','stop-color':css('--accent'),'stop-opacity':.22},g);el('stop',{offset:'100%','stop-color':css('--accent'),'stop-opacity':0},g);
+ yT.forEach(v=>{el('line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:v===0?css('--axis'):css('--grid'),'stroke-width':1,'stroke-dasharray':v===0?'':'2 4'},svg);const t=el('text',{x:m.l-10,y:Y(v)+4,'text-anchor':'end'},svg);t.textContent=brl0(v)});
+ let lastM=-1;pts.forEach(p=>{const mo=p.b.t.getMonth();if(mo!==lastM){lastM=mo;const t=el('text',{x:X(p.i),y:H-8,'text-anchor':p.i?'middle':'start'},svg);t.textContent=p.b.t.getDate()+' '+MONTHS[mo]}});
+ const line=pts.map((p,k)=>(k?'L':'M')+X(p.i).toFixed(1)+','+Y(p.c).toFixed(1)).join('');
+ el('path',{d:line+`L${X(pts.length-1)},${Y(y0)}L${X(0)},${Y(y0)}Z`,fill:'url(#ga)'},svg);
+ el('path',{d:line,fill:'none',stroke:css('--accent'),'stroke-width':2.25,'stroke-linejoin':'round','stroke-linecap':'round'},svg);
+ pts.filter(p=>p.b.st==='g').forEach(p=>el('circle',{cx:X(p.i),cy:Y(p.c),r:4.5,fill:css('--accent'),stroke:css('--surface-1'),'stroke-width':2},svg));
+ const last=pts[pts.length-1];const lt=el('text',{x:X(last.i)-8,y:Y(last.c)-12,'text-anchor':'end',class:'val'},svg);lt.textContent=brlS(last.c);
+ const cross=el('line',{y1:m.t,y2:H-m.b,stroke:css('--axis'),opacity:0},svg);const dot=el('circle',{r:6,fill:css('--accent'),stroke:css('--surface-1'),'stroke-width':2.5,opacity:0},svg);
+ const hit=el('rect',{x:m.l,y:0,width:W-m.l-m.r,height:H,fill:'transparent'},svg);
+ hit.addEventListener('mousemove',e=>{const r=svg.getBoundingClientRect();const sx=(e.clientX-r.left)*W/r.width;const i=Math.max(0,Math.min(pts.length-1,Math.round((sx-m.l)/(W-m.l-m.r)*(pts.length-1))));const p=pts[i];cross.setAttribute('x1',X(i));cross.setAttribute('x2',X(i));cross.setAttribute('opacity',1);dot.setAttribute('cx',X(i));dot.setAttribute('cy',Y(p.c));dot.setAttribute('opacity',1);
+  showTip(e,`<b>${p.b.label}</b> <span class="muted">· ${p.b.sport}</span><br>${p.b.type} · ${p.b.n} seleç${p.b.n===1?'ão':'ões'} · odd ${p.b.odd.toLocaleString('pt-BR')}<br>${STATUS[p.b.st]}: <b class="${p.b.pl<0?'neg':p.b.pl>0?'pos':''}">${brlS(p.b.pl)}</b><br>Saldo acumulado: <b>${brlS(p.c)}</b><br><span class="muted">${p.b.mk.join(', ')}</span>`)});
+ hit.addEventListener('mouseleave',()=>{hideTip();cross.setAttribute('opacity',0);dot.setAttribute('opacity',0)});
+}
+
+function hbars(id,rows){
+ const host=document.getElementById(id);host.innerHTML='';
+ if(!rows.length){host.innerHTML='<p class="desc">Sem apostas neste filtro.</p>';return}
+ const W=540,rowH=40,m={l:210,r:150,t:4,b:24};const H=m.t+m.b+rows.length*rowH;
+ const vals=[0,...rows.map(r=>r.a.pl)];const xT=niceTicks(Math.min(...vals),Math.max(...vals),4);const x0=xT[0],x1=xT[xT.length-1];
+ const X=v=>m.l+(W-m.l-m.r)*(v-x0)/(x1-x0);
+ const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img'},host);
+ rows.forEach((r,k)=>{if(k%2===0)el('rect',{x:0,y:m.t+k*rowH,width:W,height:rowH,fill:css('--surface-2'),rx:6},svg)});
+ xT.forEach(v=>{el('line',{x1:X(v),x2:X(v),y1:m.t,y2:H-m.b,stroke:v===0?css('--axis'):css('--grid')},svg);const t=el('text',{x:X(v),y:H-6,'text-anchor':'middle'},svg);t.textContent=(v<0?'−':'')+Math.abs(v).toLocaleString('pt-BR')});
+ rows.forEach((r,k)=>{const y=m.t+k*rowH;const a=r.a;const bh=16;const xa=X(Math.min(0,a.pl)),xb=X(Math.max(0,a.pl));const w=Math.max(1.5,xb-xa);
+  const name=el('text',{x:12,y:y+rowH/2+4,class:'lbl'},svg);name.textContent=r.name;
+  const pos=a.pl>=0;const rad=Math.min(4,w/2);const x=xa,yb=y+(rowH-bh)/2;
+  const d=pos?`M${x},${yb}H${x+w-rad}Q${x+w},${yb} ${x+w},${yb+rad}V${yb+bh-rad}Q${x+w},${yb+bh} ${x+w-rad},${yb+bh}H${x}Z`:`M${x+w},${yb}H${x+rad}Q${x},${yb} ${x},${yb+rad}V${yb+bh-rad}Q${x},${yb+bh} ${x+rad},${yb+bh}H${x+w}Z`;
+  el('path',{d,fill:pos?css('--pos'):css('--neg')},svg);
+  const v=el('text',{x:W-m.r+14,y:y+rowH/2-1,class:'val'},svg);v.textContent=brl0(a.pl);
+  const s=el('text',{x:W-m.r+14,y:y+rowH/2+12},svg);s.textContent=`ROI ${pct(a.roi)} · ${a.w}/${a.dec} ganhas`;s.style.fontSize='10px';
+  const hit=el('rect',{x:0,y,width:W,height:rowH,fill:'transparent'},svg);
+  hit.addEventListener('mousemove',e=>showTip(e,`<b>${r.name}</b><br>${a.n} apostas · ${a.w} ganhas · ${a.dec-a.w} perdidas${a.n>a.dec?` · ${a.n-a.dec} devolvida(s)`:''}<br>Apostado: ${brl(a.stake)} · Recebido: ${brl(a.ret)}<br>Resultado: <b class="${a.pl<0?'neg':'pos'}">${brlS(a.pl)}</b> (ROI ${pct(a.roi)})`));
+  hit.addEventListener('mouseleave',hideTip);});
+}
+const groupBy=fn=>{const g={};bets.forEach(b=>[].concat(fn(b)).forEach(k=>(g[k]=g[k]||[]).push(b)));return Object.entries(g).map(([name,l])=>({name,a:agg(l)})).sort((x,y)=>y.a.pl-x.a.pl)};
+const ordered=(rows,order)=>rows.sort((a,b)=>order.indexOf(a.name)-order.indexOf(b.name));
+const ODD=['Até 3,00','3,01 a 6,00','6,01 a 15,00','Acima de 15,00'],LEG=['1 seleção','2 seleções','3 seleções','4–5 seleções','6 ou mais'];
+const oddBand=o=>o<=3?ODD[0]:o<=6?ODD[1]:o<=15?ODD[2]:ODD[3];
+const legBand=n=>n<=1?LEG[0]:n===2?LEG[1]:n===3?LEG[2]:n<=5?LEG[3]:LEG[4];
+
+function renderInsights(T,S,MK,OB,LB){
+ const ins=[];
+ ins.push(['Resumo',`Você apostou <b>${brl(T.stake)}</b> e recebeu <b>${brl(T.ret)}</b>: resultado de <b class="${T.pl<0?'neg':'pos'}">${brlS(T.pl)}</b> (ROI ${pct(T.roi)}), com ${T.w} acertos em ${T.dec} apostas decididas.`]);
+ if(filter==='all'){const f=n=>S.find(s=>s.name===n)?.a;const fut=f('Futebol'),bas=f('Basquete (NBA)'),mix=f('Misto');
+  ins.push(['Esportes',`Futebol: <b>${brlS(fut.pl)}</b> (ROI ${pct(fut.roi)}). Basquete: <b>${brlS(bas.pl)}</b> (ROI ${pct(bas.roi)}). No futebol você perde menos por real apostado.${mix?` As ${mix.n} múltiplas mistas deram ${brlS(mix.pl)}, mas quase tudo veio de um bilhete só.`:''}`]);}
+ const big=MK.filter(r=>r.a.n>=5);if(big.length){const pm=big.filter(r=>r.a.pl>0);const worst=big[big.length-1];
+  ins.push(['Mercados',`${pm.length?`Com lucro (5+ apostas): ${pm.map(r=>`<b>${r.name}</b> (${brl0(r.a.pl)})`).join(', ')}. Esses lucros vêm de poucos bilhetes premiados.`:`Nenhum mercado com 5+ apostas deu lucro.`} Maior prejuízo: <b>${worst.name}</b> (${brl0(worst.a.pl)}, ${worst.a.w}/${worst.a.dec} ganhas).`]);}
+ const hi=OB.find(o=>o.name===ODD[3]);const bestO=[...OB].sort((a,b)=>b.a.roi-a.a.roi)[0];
+ if(bestO)ins.push(['Odds',`A melhor faixa foi <b>${bestO.name}</b> (${brl0(bestO.a.pl)}, ROI ${pct(bestO.a.roi)}).${hi?` Bilhetes com odd acima de 15: ${hi.a.w} acerto(s) em ${hi.a.dec}, ${brl0(hi.a.pl)}.`:''}`]);
+ const l6=LB.find(o=>o.name===LEG[4]);const l1=LB.find(o=>o.name===LEG[0]);
+ ins.push(['Seleções',`${l1?`Apostas de 1 seleção: ${l1.a.w}/${l1.a.dec} ganhas (${brl0(l1.a.pl)}). `:''}${l6?`Bilhetes com 6+ seleções: ${l6.a.w}/${l6.a.dec} ganhas.`:''}`]);
+ const top3=[...bets].sort((a,b)=>b.pl-a.pl).slice(0,3).filter(b=>b.pl>0);if(top3.length){const t3=top3.reduce((a,b)=>a+b.pl,0);
+  ins.push(['Concentração',`Os ${top3.length} maiores prêmios somaram <b>${brlS(t3)}</b>. Sem eles o resultado seria <b class="neg">${brlS(T.pl-t3)}</b>: o saldo depende de poucos bilhetes.`]);}
+ document.getElementById('ins').innerHTML=ins.map(([t,s])=>`<li><span class="tag">${t}</span><br>${s}</li>`).join('');
+}
+
+function renderTable(){
+ const q=document.getElementById('q').value.trim().toLowerCase();
+ const rows=[...bets].reverse().filter(b=>!q||[b.label,b.sport,b.type,b.mk.join(' '),STATUS[b.st]].join(' ').toLowerCase().includes(q));
+ document.getElementById('cnt').textContent=`${rows.length} de ${bets.length} apostas`;
+ document.getElementById('tbl').innerHTML='<thead><tr><th>Data</th><th>Esporte</th><th>Tipo</th><th class="n">Sel.</th><th>Mercados</th><th class="n">Odd</th><th class="n">Apostado</th><th>Status</th><th class="n">Resultado</th></tr></thead><tbody>'+rows.map(b=>`<tr><td>${b.label}</td><td>${b.sport}</td><td>${b.type}</td><td class="n">${b.n}</td><td class="mk">${b.mk.join(', ')}</td><td class="n">${b.odd.toLocaleString('pt-BR')}</td><td class="n">${brl(b.stake)}</td><td><span class="pill ${b.st}">${STATUS[b.st]}</span></td><td class="n ${b.pl<0?'neg':b.pl>0?'pos':''}"><b>${brlS(b.pl)}</b></td></tr>`).join('')+'</tbody>';
+}
+
+function render(){
+ bets=filter==='all'?ALL:ALL.filter(b=>b.sport===filter);
+ const T=agg(bets);
+ const S=groupBy(b=>b.sport),TY=groupBy(b=>b.type),MK=groupBy(b=>[...new Set(b.mk)]);
+ const OB=ordered(groupBy(b=>oddBand(b.odd)),ODD),LB=ordered(groupBy(b=>legBand(b.n)),LEG);
+ const MO=groupBy(b=>MONTHS[b.t.getMonth()]+'/'+b.t.getFullYear()).sort((a,b)=>{const k=s=>+s.name.split('/')[1]*12+MONTHS.indexOf(s.name.slice(0,3));return k(a)-k(b)}).map(r=>({...r,name:r.name[0].toUpperCase()+r.name.slice(1)}));
+ renderHero(T);renderKpis(T);renderCum();
+ hbars('sport',S);hbars('type',TY);hbars('market',MK.map(r=>({...r,name:`${r.name} (${r.a.n})`})));hbars('odds',OB);hbars('legs',LB);hbars('month',MO);
+ renderInsights(T,S,MK,OB,LB);renderTable();
+}
+document.getElementById('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;document.querySelectorAll('#seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+{const f=d=>d.toLocaleDateString('pt-BR');document.getElementById('period').textContent=f(ALL[0].t)+' – '+f(ALL[ALL.length-1].t);document.getElementById('upd').textContent='Atualizado em '+UPDATED;document.getElementById('footInfo').textContent=`Dados lidos da sua conta no 99play em ${UPDATED}: ${ALL.length} apostas esportivas finalizadas desde ${f(ALL[0].t)}.`;}
+document.getElementById('q').addEventListener('input',renderTable);
+render();
+</script>
+</body>
+</html>
